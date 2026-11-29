@@ -762,3 +762,13 @@ Base: `origin/claude/keen-keller-p72ktz` (`7326722`), newest consolidated tip (d
   used as data); the committee route maps an unreadable body to HTTP 400. No demonstrable defect, no code change.
 - Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures.
   Risk unchanged: the work lives only on nightly branches, not on `main`.
+
+## Cloud session 2026-11-29 (branch `claude/keen-keller-3mdxwt`)
+
+Base: `origin/claude/keen-keller-fdeuxj` (`f20fa0f`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; fast-forwarded onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack). `main` unchanged; none merged, no migration. Baseline: `npm ci`, typecheck clean; `npm test` result recorded below if it completed.
+
+Audited read-only, no defect demonstrated, no code change:
+- Residual copies of the old timestamp-zone check (change 27 said 4 were left as-is): `event_engine/{deterministic_processor,shadow_candidate_discovery,shadow_orchestrator}.ts`, `event_impact/deterministic_processor.ts`, `gold_transmission/deterministic_processor.ts` all already enforce the TIME-0 policy (offset <= +/-14:00, no `-00:00`, no year 0000). The change-27 note about "low exposure copies" is stale.
+- CFTC adapter `value: Number(raw)` is guarded by `^\d{1,12}$`; `persisted_evidence.ts` P-1 value read is guarded by a decimal regex. Remaining `Number(` sites in `backend/shared` take regex-captured digits.
+
+Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches, not on `main`.
