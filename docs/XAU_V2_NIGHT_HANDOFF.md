@@ -765,7 +765,7 @@ Base: `origin/claude/keen-keller-p72ktz` (`7326722`), newest consolidated tip (d
 
 ## Cloud session 2026-11-29 (branch `claude/keen-keller-3mdxwt`)
 
-Base: `origin/claude/keen-keller-fdeuxj` (`f20fa0f`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; fast-forwarded onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack). `main` unchanged; none merged, no migration. Baseline: `npm ci`, typecheck clean; `npm test` result recorded below if it completed.
+Base: `origin/claude/keen-keller-fdeuxj` (`f20fa0f`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; fast-forwarded onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack). `main` unchanged; none merged, no migration. Baseline: `npm ci`, typecheck clean; `npm test` **167/167** test files passed.
 
 Audited read-only, no defect demonstrated, no code change:
 - Residual copies of the old timestamp-zone check (change 27 said 4 were left as-is): `event_engine/{deterministic_processor,shadow_candidate_discovery,shadow_orchestrator}.ts`, `event_impact/deterministic_processor.ts`, `gold_transmission/deterministic_processor.ts` all already enforce the TIME-0 policy (offset <= +/-14:00, no `-00:00`, no year 0000). The change-27 note about "low exposure copies" is stale.
