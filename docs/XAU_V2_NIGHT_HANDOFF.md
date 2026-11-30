@@ -772,3 +772,12 @@ Audited read-only, no defect demonstrated, no code change:
 - CFTC adapter `value: Number(raw)` is guarded by `^\d{1,12}$`; `persisted_evidence.ts` P-1 value read is guarded by a decimal regex. Remaining `Number(` sites in `backend/shared` take regex-captured digits.
 
 Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches, not on `main`.
+
+## Cloud session 2026-11-30 (branch `claude/keen-keller-l3kaal`)
+
+Base: `origin/claude/keen-keller-3mdxwt` (`5e7041c`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; reset onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack; no PR #161 exists). `main` unchanged; none merged, no migration. Baseline: `npm ci`, typecheck clean, `npm test` **167/167** test files passed (5 min 47 s).
+
+Audited read-only, no defect demonstrated, no code change:
+- `ingest.ts` GDELT / NewsAPI mappers (last unaudited P3 item): non-record items skipped individually, `typeof` checks before every field read, `[Removed]` titles dropped, strict timestamp (GDELT compact form converted then calendar-checked, future/age bounded), a non-iterable `articles` throws into the collector's failure report (never used as data), API key only in a header.
+
+Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: the work lives only on nightly branches, not on `main`.
