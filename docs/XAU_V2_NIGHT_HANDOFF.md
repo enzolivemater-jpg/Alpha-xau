@@ -781,3 +781,10 @@ Audited read-only, no defect demonstrated, no code change:
 - `ingest.ts` GDELT / NewsAPI mappers (last unaudited P3 item): non-record items skipped individually, `typeof` checks before every field read, `[Removed]` titles dropped, strict timestamp (GDELT compact form converted then calendar-checked, future/age bounded), a non-iterable `articles` throws into the collector's failure report (never used as data), API key only in a header.
 
 Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: the work lives only on nightly branches, not on `main`.
+
+## Cloud session 2026-12-01 (branch `claude/keen-keller-xc15yf`)
+
+Base: `origin/claude/keen-keller-l3kaal` (`53452a9`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; fast-forwarded). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack). `main` unchanged; none merged, no migration. Typecheck clean after `npm ci`; full `npm test` not re-run this session (no code changed since the 167/167 baseline of 2026-11-30).
+
+- No code change, no demonstrated defect. The scheduled prompt arrived truncated (cut inside section 6); the mission was applied from sections 1-5.
+- Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: the work lives only on nightly branches, not on `main`.
