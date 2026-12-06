@@ -816,3 +816,10 @@ Base: `origin/claude/keen-keller-7bieao` (`54cf052`), newest consolidated tip (d
 
 - No code change, no demonstrated defect. The scheduled prompt again arrived truncated (cut inside section 6); mission applied from sections 1-5. P3 items were audited in earlier sessions (2026-11-28 to 2026-11-30).
 - Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: the work lives only on nightly branches (343 commits ahead of `main`), not on `main`.
+
+## Cloud session 2026-12-06 (branch `claude/keen-keller-vr0gb0`)
+
+Base: `origin/claude/keen-keller-swrcal` (`c9f7d95`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; reset onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack; PR #161 closed, head `c817c85`). `main` unchanged; none merged, no migration. No code changed since the 167/167 baseline; tests not re-run.
+
+- No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5. P3 audited 2026-11-28 to 11-30; P4 (`feat/dxy-ecb-daily-proxy-offline`) already integrated in the tip (ancestry re-checked: its commits are in this stack or superseded by the stricter copy).
+- Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (344 commits ahead of `main`), not on `main`.
