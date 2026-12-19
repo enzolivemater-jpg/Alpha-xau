@@ -907,3 +907,10 @@ Base: `origin/claude/keen-keller-nbfmzk` (`3913752`), newest consolidated tip (d
 
 - No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5. No new remote branch or commit since 2026-12-17.
 - Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (357 commits ahead of `main` with this one), not on `main`.
+
+## Cloud session 2026-12-19 (branch `claude/keen-keller-gx4ctb`)
+
+Base: `origin/claude/keen-keller-g6y9aw` (`d56d81e`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; reset onto it). Open PRs: #96, #100, #104, #122 (REC-1 / INFRA / METH, not the stack; PR #161 closed, head `c817c85`). `main` unchanged; none merged, no migration. Baseline re-run on the exact tip after `npm ci`: `tsc --noEmit` clean, `npm test` 167/167 test files passed.
+
+- No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5. No new remote branch or commit since 2026-12-18. `backend/worker.ts` re-read: route prefixes segment-aware, scope follows scheduled instant, busy vs failed distinguished; nothing to fix. (`committee_orchestrator.ts` lives at `backend/ai_engine/`.)
+- Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (358 commits ahead of `main` with this one), not on `main`.
