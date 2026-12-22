@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const DOL_UI_PDF_DECODER_BOUNDARY_VERSION =
   'dol-ui-pdf-decoder-boundary-v1';
@@ -75,12 +75,14 @@ export function decodeRetainedDolUiWeeklyClaimsPdf({
 }) {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const pdfBytes = readFileSync(pdfPath);
+  // pdftotext receives a filesystem path, never a file: URL (not all builds resolve URLs).
+  const pdfFsPath = pdfPath instanceof URL ? fileURLToPath(pdfPath) : String(pdfPath);
   const artifact = verifyDolUiWeeklyClaimsPdfArtifact(pdfBytes, manifest);
   let decodedText;
   try {
     decodedText = runDecoder(
       'pdftotext',
-      ['-layout', pdfPath, '-'],
+      ['-layout', pdfFsPath, '-'],
       { encoding: 'utf8', timeout: 15_000, maxBuffer: MAX_TEXT_BYTES },
     );
   } catch {

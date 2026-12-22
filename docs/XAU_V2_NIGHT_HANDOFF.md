@@ -928,3 +928,10 @@ Base: `origin/claude/keen-keller-hd26zy` (`d69bef5`), newest consolidated tip (d
 
 - No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5. No new remote branch or commit since 2026-12-20. Re-scan of non-test `Number(` uses in `backend/`: all remaining ones convert regex-captured digit groups (no blank/hex text path left).
 - Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (360 commits ahead of `main` with this one), not on `main`.
+
+## Cloud session 2026-12-22 (branch `claude/keen-keller-a9uwc2`)
+
+Base: `origin/claude/keen-keller-blhe2j` (`635d259`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; reset onto it). Open PRs unchanged (#96, #100, #104, #122; PR #161 closed). `main` unchanged; none merged, no migration. No new remote branch since 2026-12-21.
+
+- Defect fixed: after a fresh `npm ci`, `npm test` gave 166/167. `scripts/decode_dol_ui_weekly_claims_pdf.mjs` passed a `URL` object to `pdftotext`, which became a `file://` string. The poppler 24.02 build in this environment cannot open it, so `DOL_PDF_DECODER_UNAVAILABLE_OR_FAILED` was thrown. The decoder now converts a `URL` to a filesystem path via `fileURLToPath`. This was an environment-dependent failure, not a data defect. After the fix: `tsc --noEmit` clean, `npm test` 167/167.
+- Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (not on `main`).
