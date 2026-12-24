@@ -942,3 +942,10 @@ Base: `origin/claude/keen-keller-a9uwc2` (`257d8c2`), newest consolidated tip (d
 
 - No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5.
 - Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches (362 commits ahead of `main` with this one), not on `main`.
+
+## Cloud session 2026-12-24 (branch `claude/keen-keller-cl2eb6`)
+
+Base: `origin/claude/keen-keller-mxbzdr` (`1413552`), newest consolidated tip (designated branch sat on `main` `ec9cde5`; reset onto it). Open PRs unchanged (#96, #100, #104, #122; PR #161 closed, not merged). `main` unchanged; none merged, no migration. Baseline on the exact tip after `npm ci`: `tsc --noEmit` clean, `npm test` 167/167 test files passed.
+
+- No code change, no demonstrated defect. Prompt again truncated (cut inside section 6); mission applied from sections 1-5. No `docs/XAU_V2_NIGHT_HANDOFF.md` exists on `main`; it lives only on the nightly chain.
+- Resume point unchanged: CI on the exact tip, human review/merge of the nightly stack, P1 needs retained real captures. Risk unchanged: work lives only on nightly branches, not on `main`.
